@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi Princesita ❤️</title>
+    <!-- Carga de Tailwind CSS para un diseño moderno, limpio y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de fuentes de Google Fonts: Playfair Display para títulos elegantes e Inter para lectura limpia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Librería de confeti para la celebración al decir que Sí -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="font-sans-body text-stone-700 flex items-center justify-center p-4 sm:p-6 select-none">
+
+    <!-- Contenedor para corazones flotantes del fondo -->
+    <div id="floating-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Tarjeta Principal -->
+    <main id="main-card" class="love-card relative z-10 w-full max-w-md rounded-3xl p-7 sm:p-10 text-center transition-all duration-500">
+        
+        <!-- Vista 1: Carta de Disculpas y Pregunta -->
+        <div id="apology-view">
+            <!-- Ilustración SVG Superior: Corazón con destellos y corona sutil -->
+            <div class="flex justify-center mb-5">
+                <div class="relative inline-flex items-center justify-center w-20 h-20 rounded-full bg-rose-50 border border-rose-100 shadow-inner">
+                    <svg class="w-11 h-11 text-rose-500 animate-heartbeat drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+                    </svg>
+                    <!-- Pequeño detalle decorativo -->
+                    <span class="absolute -top-1 -right-1 text-lg">✨</span>
+                </div>
+            </div>
+
+            <!-- Título dirigido a ella -->
+            <h1 class="font-serif-title text-3xl sm:text-4xl font-bold text-rose-950 tracking-tight mb-4">
+                Para mi <span class="text-rose-500 italic">Princesita</span>
+            </h1>
+
+            <!-- Línea divisoria decorativa -->
+            <div class="flex items-center justify-center gap-2 mb-5 opacity-60">
+                <span class="h-px w-10 bg-rose-300"></span>
+                <span class="text-rose-400 text-xs">♥</span>
+                <span class="h-px w-10 bg-rose-300"></span>
+            </div>
+
+            <!-- Mensaje sincero y honesto -->
+            <div class="space-y-3.5 text-stone-600 text-sm sm:text-base leading-relaxed mb-7 px-1">
+                <p>
+                    Sé que no soy perfecto, y también sé que tal vez no siempre soy el más detallista ni hago todas las cosas bien.
+                </p>
+                <p>
+                    A veces me equivoco y lamento de verdad no haberme portado bien contigo. Tú mereces lo mejor de mí, porque eres lo más bonito que tengo y te quiero muchísimo.
+                </p>
+            </div>
+
+            <!-- Pregunta destacada -->
+            <div class="bg-rose-50/80 border border-rose-100 rounded-2xl py-4 px-5 mb-7">
+                <p class="font-serif-title text-2xl sm:text-3xl font-semibold text-rose-600">
+                    ¿Me perdonas?
+                </p>
+            </div>
+
+            <!-- Contenedor de Botones -->
+            <div class="flex items-center justify-center gap-4 min-h-[56px]">
+                <!-- Botón SÍ -->
+                <button 
+                    id="btn-yes" 
+                    type="button"
+                    class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold text-base sm:text-lg shadow-lg shadow-rose-500/30 hover:shadow-rose-500/40 transform hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer z-20"
+                >
+                    Sí ❤️
+                </button>
+
+                <!-- Botón NO (Escapista) -->
+                <button 
+                    id="btn-no" 
+                    type="button"
+                    class="px-6 py-3.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-medium text-sm sm:text-base border border-stone-200 shadow-sm cursor-pointer z-30 whitespace-nowrap"
+                >
+                    No
+                </button>
+            </div>
+        </div>
+
+        <!-- Vista 2: Celebración al presionar "Sí" (Oculta inicialmente) -->
+        <div id="celebration-view" class="hidden celebration-enter py-4">
+            <!-- Ilustración SVG de celebración -->
+            <div class="flex justify-center mb-6">
+                <div class="relative inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-tr from-rose-100 to-pink-50 border-2 border-rose-200 shadow-md">
+                    <span class="text-5xl animate-bounce">🥰</span>
+                    <span class="absolute -top-2 -left-2 text-2xl">💖</span>
+                    <span class="absolute -bottom-1 -right-2 text-2xl">🌹</span>
+                </div>
+            </div>
+
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-rose-600 mb-4 leading-snug">
+                ¡Sabía que dirías que sí, Princesita!
+            </h2>
+
+            <p class="text-stone-600 text-base sm:text-lg leading-relaxed mb-6 px-2">
+                Prometo esforzarme cada día más por ti, cuidarte y hacerte sonreír siempre. ¡Te quiero muchísimo! ❤️
+            </p>
+
+            <div class="inline-block bg-rose-50 border border-rose-200 rounded-2xl px-6 py-3 text-rose-500 font-medium text-sm">
+                Ahora te debo un abrazo muy fuerte 🤗✨
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js">
+    </script>
+</body>
+</html>
